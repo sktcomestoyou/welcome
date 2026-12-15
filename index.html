@@ -15,26 +15,23 @@
   .poster{display:block;width:100%;height:auto;border:0}
   .cta{padding:32px 24px 48px;padding-bottom:calc(48px + env(safe-area-inset-bottom));text-align:center;background:#ffffff}
   .btn{display:block;width:100%;max-width:400px;margin:0 auto;padding:19px 24px;border-radius:40px;
-       background-color:#2a3f9e;background-image:linear-gradient(135deg,#3b55c4 0%,#2a3f9e 55%,#1f2f7d 100%);
+       /* 빛줄기(첫 번째 층)를 버튼 배경 안에서 움직임: 별도 요소·마스크 없이 아이폰/안드로이드 모두 동작 */
+       background-color:#2a3f9e;
+       background-image:linear-gradient(100deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.42) 50%,rgba(255,255,255,0) 62%),
+                        linear-gradient(135deg,#3b55c4 0%,#2a3f9e 55%,#1f2f7d 100%);
+       background-size:250% 100%,100% 100%;background-repeat:no-repeat,no-repeat;background-position:120% 0,0 0;
+       -webkit-animation:btnShine 3.2s ease-in-out infinite;animation:btnShine 3.2s ease-in-out infinite;
        color:#ffffff;text-decoration:none;font-size:18px;font-weight:700;line-height:28px;
        box-shadow:0 10px 24px -8px rgba(42,63,158,.6);-webkit-tap-highlight-color:transparent;
-       position:relative;overflow:hidden;-webkit-transform:translateZ(0);transform:translateZ(0);
-       -webkit-mask-image:-webkit-radial-gradient(white,black);
        -webkit-transition:-webkit-transform .15s ease,box-shadow .15s ease;transition:transform .15s ease,box-shadow .15s ease}
-  /* 빛이 지나가는 효과 */
-  .btn::before{content:"";position:absolute;top:0;left:0;width:45%;height:100%;pointer-events:none;
-       background-image:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.38) 50%,rgba(255,255,255,0) 100%);
-       -webkit-transform:translateX(-120%) skewX(-20deg);transform:translateX(-120%) skewX(-20deg);
-       -webkit-animation:btnShine 3.2s ease-in-out infinite;animation:btnShine 3.2s ease-in-out infinite}
-  /* 누를 때 살짝 눌리는 효과 */
-  .btn:active{-webkit-transform:scale(.97);transform:scale(.97);box-shadow:0 4px 12px -6px rgba(42,63,158,.6)}
+  /* 누를 때 살짝 눌리는 효과 (아이폰은 :active 대신 터치 이벤트로 .pressed 적용) */
+  .btn:active,.btn.pressed{-webkit-transform:scale(.97);transform:scale(.97);box-shadow:0 4px 12px -6px rgba(42,63,158,.6)}
   .arrow{display:inline-block;width:28px;height:28px;margin-left:10px;vertical-align:top;border-radius:50%;background:rgba(255,255,255,.18);text-align:center;
        -webkit-animation:arrowNudge 1.6s ease-in-out infinite;animation:arrowNudge 1.6s ease-in-out infinite}
-  @-webkit-keyframes btnShine{0%,55%{-webkit-transform:translateX(-120%) skewX(-20deg)}100%{-webkit-transform:translateX(320%) skewX(-20deg)}}
-  @keyframes btnShine{0%,55%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(320%) skewX(-20deg)}}
-  @-webkit-keyframes arrowNudge{0%,100%{-webkit-transform:translateX(0)}50%{-webkit-transform:translateX(4px)}}
-  @keyframes arrowNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
-  @media (prefers-reduced-motion:reduce){.btn::before{display:none}.arrow{-webkit-animation:none;animation:none}}
+  @-webkit-keyframes btnShine{0%,55%{background-position:120% 0,0 0}100%{background-position:-20% 0,0 0}}
+  @keyframes btnShine{0%,55%{background-position:120% 0,0 0}100%{background-position:-20% 0,0 0}}
+  @-webkit-keyframes arrowNudge{0%,100%{-webkit-transform:translateX(0);transform:translateX(0)}50%{-webkit-transform:translateX(4px);transform:translateX(4px)}}
+  @keyframes arrowNudge{0%,100%{-webkit-transform:translateX(0);transform:translateX(0)}50%{-webkit-transform:translateX(4px);transform:translateX(4px)}}
   .arrow svg{display:inline-block;margin-top:7px}
   .note{margin-top:14px;font-size:12px;color:#8a90a6}
 </style>
@@ -47,6 +44,17 @@
     <p class="note">버튼을 누르면 신청서 페이지로 이동합니다</p>
   </section>
 </main>
+<script>
+  // 아이폰 사파리는 터치 시 :active 가 잘 안 먹으므로 터치 이벤트로 눌림 효과를 직접 줍니다.
+  (function(){
+    var b=document.querySelector('.btn'); if(!b) return;
+    function on(){b.classList.add('pressed')} function off(){b.classList.remove('pressed')}
+    b.addEventListener('touchstart',on,{passive:true});
+    b.addEventListener('touchend',off); b.addEventListener('touchcancel',off);
+    b.addEventListener('mousedown',on); b.addEventListener('mouseup',off); b.addEventListener('mouseleave',off);
+    window.addEventListener('pageshow',off);
+  })();
+</script>
 
 
 </body></html>

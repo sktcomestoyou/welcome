@@ -17,9 +17,24 @@
   .btn{display:block;width:100%;max-width:400px;margin:0 auto;padding:19px 24px;border-radius:40px;
        background-color:#2a3f9e;background-image:linear-gradient(135deg,#3b55c4 0%,#2a3f9e 55%,#1f2f7d 100%);
        color:#ffffff;text-decoration:none;font-size:18px;font-weight:700;line-height:28px;
-       box-shadow:0 10px 24px -8px rgba(42,63,158,.6);-webkit-tap-highlight-color:transparent}
-  .btn:active{opacity:.88}
-  .arrow{display:inline-block;width:28px;height:28px;margin-left:10px;vertical-align:top;border-radius:50%;background:rgba(255,255,255,.18);text-align:center}
+       box-shadow:0 10px 24px -8px rgba(42,63,158,.6);-webkit-tap-highlight-color:transparent;
+       position:relative;overflow:hidden;-webkit-transform:translateZ(0);transform:translateZ(0);
+       -webkit-mask-image:-webkit-radial-gradient(white,black);
+       -webkit-transition:-webkit-transform .15s ease,box-shadow .15s ease;transition:transform .15s ease,box-shadow .15s ease}
+  /* 빛이 지나가는 효과 */
+  .btn::before{content:"";position:absolute;top:0;left:0;width:45%;height:100%;pointer-events:none;
+       background-image:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.38) 50%,rgba(255,255,255,0) 100%);
+       -webkit-transform:translateX(-120%) skewX(-20deg);transform:translateX(-120%) skewX(-20deg);
+       -webkit-animation:btnShine 3.2s ease-in-out infinite;animation:btnShine 3.2s ease-in-out infinite}
+  /* 누를 때 살짝 눌리는 효과 */
+  .btn:active{-webkit-transform:scale(.97);transform:scale(.97);box-shadow:0 4px 12px -6px rgba(42,63,158,.6)}
+  .arrow{display:inline-block;width:28px;height:28px;margin-left:10px;vertical-align:top;border-radius:50%;background:rgba(255,255,255,.18);text-align:center;
+       -webkit-animation:arrowNudge 1.6s ease-in-out infinite;animation:arrowNudge 1.6s ease-in-out infinite}
+  @-webkit-keyframes btnShine{0%,55%{-webkit-transform:translateX(-120%) skewX(-20deg)}100%{-webkit-transform:translateX(320%) skewX(-20deg)}}
+  @keyframes btnShine{0%,55%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(320%) skewX(-20deg)}}
+  @-webkit-keyframes arrowNudge{0%,100%{-webkit-transform:translateX(0)}50%{-webkit-transform:translateX(4px)}}
+  @keyframes arrowNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+  @media (prefers-reduced-motion:reduce){.btn::before{display:none}.arrow{-webkit-animation:none;animation:none}}
   .arrow svg{display:inline-block;margin-top:7px}
   .note{margin-top:14px;font-size:12px;color:#8a90a6}
 </style>
